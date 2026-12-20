@@ -214,6 +214,20 @@
         .x-product, .x-product__media img, .x-diff li { transition: none; }
         .x-product:hover { transform: none; }
       }
+
+      .x-tools { grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); }
+      .x-tools, .x-tools > *, .x-quote, .x-quote label, .x-rows, .x-row > * { min-width: 0; }
+      .x-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+      .x-quote input, .x-quote select { width: 100%; min-width: 0; box-sizing: border-box; }
+      .x-quote { box-sizing: border-box; width: 100%; }
+      .x-quote__send { max-width: 100%; white-space: normal; text-align: center; }
+      .x-clients li { font-size: 14px; padding: 8px 14px; }
+      @media (max-width: 599px) {
+        .x-quote { padding: 16px; }
+        .x-fab { width: 52px; height: 52px; right: 12px; bottom: 12px; }
+        .x-lang { left: 10px; bottom: 14px; }
+        .foot { padding-bottom: 80px; }
+      }
     </style>
   </head>
   <body>

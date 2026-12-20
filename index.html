@@ -35,6 +35,12 @@
       }
       .x-hero, .x-band { --x-amber: #e0a84e; --x-zinc: #c9ccd1; --x-hi: #ffffff; }
       .page { gap: 24px; }
+      .x-fab { position: fixed; right: 18px; bottom: 18px; z-index: 60; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: #25d366; color: #fff; box-shadow: 0 8px 24px #0006; }
+      .x-fab:active { transform: scale(0.94); }
+      .x-lang { position: fixed; left: 14px; bottom: 18px; z-index: 60; display: flex; gap: 2px; padding: 4px; border-radius: 999px; background: color-mix(in srgb, var(--fill-tertiary) 90%, transparent); backdrop-filter: blur(10px); box-shadow: 0 6px 18px #0005; }
+      .x-lang button { font: inherit; font-size: 13px; font-weight: 600; border: 0; border-radius: 999px; padding: 8px 12px; min-height: 36px; background: transparent; color: var(--text-secondary); cursor: pointer; }
+      .x-lang button[aria-pressed="true"] { background: var(--x-amber); color: #1d1d1f; }
+
       .x-tools { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
       .x-tools .x-quote { margin-top: 0; max-width: none; }
       .x-note { margin: 0; font-size: 13px; color: var(--text-secondary); }
@@ -218,12 +224,12 @@
           <img class="hero__img" data-parallax="0.18" src="hero.jpg" alt="Pentax Ferro ground mounted solar mounting structure" />
           <div class="hero__copy">
             <p class="hero__eyebrow x-reveal">A Jenco Group Company</p>
-            <h1 class="x-split">Engineered steel. <span class="x-metal">Built for generations.</span></h1>
-            <p class="hero__sub x-reveal" style="--i: 4">
+            <h1 class="x-split" data-i18n="h1">Engineered steel. <span class="x-metal">Built for generations.</span></h1>
+            <p class="hero__sub x-reveal" style="--i: 4" data-i18n="sub">
               Cable support systems, solar mounting structures and gratings, designed, fabricated and hot dip galvanized in-house.
             </p>
             <div class="links x-reveal" style="--i: 6">
-              <a class="btn" href="tel:+919019088160">Request a Quote</a>
+              <a class="btn" href="tel:+919019088160" data-i18n="rq">Request a Quote</a>
               <a class="btn" href="https://wa.me/919019088160" target="_blank" rel="noopener">WhatsApp</a>
             </div>
           </div>
@@ -241,7 +247,7 @@
           <div class="x-about">
             <div class="head">
               <p class="x-kicker x-reveal">About</p>
-              <h2 class="x-big x-split">One plant. Every step, in&#8209;house.</h2>
+              <h2 class="x-big x-split" data-i18n="about">One plant. Every step, in&#8209;house.</h2>
             </div>
             <div class="x-reveal">
               <div class="prose">
@@ -260,14 +266,14 @@
         <section class="section" id="products" data-nav="Products">
           <div class="head">
             <p class="x-kicker x-reveal">Products</p>
-            <h2 class="x-big x-split">Three product lines. One supplier.</h2>
+            <h2 class="x-big x-split" data-i18n="prod">Three product lines. One supplier.</h2>
           </div>
           <div class="x-products">
             <article class="x-product x-reveal">
               <div class="x-product__media"><img src="cabletrays.jpg" alt="Galvanized ladder and perforated cable trays" loading="lazy" /></div>
               <div class="x-product__body">
                 <p class="x-product__num">01</p>
-                <h3>Cable Support Systems</h3>
+                <h3 data-i18n="p1">Cable Support Systems</h3>
                 <p>For electrical, instrumentation and distribution. HDG or pre-galvanized.</p>
                 <ul>
                   <li>Ladder and perforated cable trays: light, medium and heavy duty</li>
@@ -281,7 +287,7 @@
               <div class="x-product__media"><img src="solar.jpg" alt="Pentax Ferro rooftop solar mounting structure on a tiled roof" loading="lazy" /></div>
               <div class="x-product__body">
                 <p class="x-product__num">02</p>
-                <h3>Solar Mounting Structures</h3>
+                <h3 data-i18n="p2">Solar Mounting Structures</h3>
                 <p>Rooftop, carport, industrial shed and ground mounted.</p>
                 <ul>
                   <li>3D layout and shadow analysis</li>
@@ -294,7 +300,7 @@
               <div class="x-product__media"><img src="gratings.jpg" alt="Galvanized walkway gratings" loading="lazy" /></div>
               <div class="x-product__body">
                 <p class="x-product__num">03</p>
-                <h3>Gratings &amp; Trench Covers</h3>
+                <h3 data-i18n="p3">Gratings &amp; Trench Covers</h3>
                 <p>Plain and anti-slip, plus custom fabrication.</p>
                 <ul>
                   <li>Plain and anti-slip gratings</li>
@@ -313,40 +319,40 @@
             <p class="x-band__credit">Hot dip galvanizing, in-house</p>
             <div class="x-band__copy">
               <p class="x-kicker x-reveal">The Pentax difference</p>
-              <h2 class="x-big x-split">Coating, design and delivery, <span class="x-metal">all under one roof.</span></h2>
+              <h2 class="x-big x-split" data-i18n="diff">Coating, design and delivery, <span class="x-metal">all under one roof.</span></h2>
               <p class="x-reveal" style="--i: 3">Five reasons buyers consolidate with us.</p>
             </div>
           </div>
           <ol class="x-diff">
-            <li class="x-reveal"><span class="x-diff__n">01</span><h3>Own galvanizing plant</h3><p>Coating quality controlled in-house.</p></li>
-            <li class="x-reveal"><span class="x-diff__n">02</span><h3>In-house design team</h3><p>Layouts, load calculations and STAAD-checked structures.</p></li>
-            <li class="x-reveal"><span class="x-diff__n">03</span><h3>One supplier</h3><p>Cable trays, solar structures and gratings from a single order book.</p></li>
-            <li class="x-reveal"><span class="x-diff__n">04</span><h3>Close to Mumbai</h3><p>Fast delivery to Mumbai, Thane, Navi Mumbai, Palghar and Gujarat.</p></li>
-            <li class="x-reveal"><span class="x-diff__n">05</span><h3>Certified and approved</h3><p>CE compliant, ISO 9001 / 14001 / 45001, and a MHADA approved brand for cable trays.</p></li>
+            <li class="x-reveal"><span class="x-diff__n">01</span><h3 data-i18n="d1">Own galvanizing plant</h3><p>Coating quality controlled in-house.</p></li>
+            <li class="x-reveal"><span class="x-diff__n">02</span><h3 data-i18n="d2">In-house design team</h3><p>Layouts, load calculations and STAAD-checked structures.</p></li>
+            <li class="x-reveal"><span class="x-diff__n">03</span><h3 data-i18n="d3">One supplier</h3><p>Cable trays, solar structures and gratings from a single order book.</p></li>
+            <li class="x-reveal"><span class="x-diff__n">04</span><h3 data-i18n="d4">Close to Mumbai</h3><p>Fast delivery to Mumbai, Thane, Navi Mumbai, Palghar and Gujarat.</p></li>
+            <li class="x-reveal"><span class="x-diff__n">05</span><h3 data-i18n="d5">Certified and approved</h3><p>CE compliant, ISO 9001 / 14001 / 45001, and a MHADA approved brand for cable trays.</p></li>
           </ol>
         </section>
 
         <section class="section" id="process" data-nav="Process">
           <div class="head">
             <p class="x-kicker x-reveal">Solar projects</p>
-            <h2 class="x-big x-split">From rooftop survey to installed array.</h2>
+            <h2 class="x-big x-split" data-i18n="proc">From rooftop survey to installed array.</h2>
           </div>
           <div class="steps">
             <article class="step x-reveal">
               <div class="step__intro"><p class="step__num">01</p><p class="step__eyebrow">Stage 1</p></div>
-              <div><h3>Site assessment</h3><p>3D layout and shadow analysis of the site.</p></div>
+              <div><h3 data-i18n="s1">Site assessment</h3><p>3D layout and shadow analysis of the site.</p></div>
             </article>
             <article class="step x-reveal">
               <div class="step__intro"><p class="step__num">02</p><p class="step__eyebrow">Stage 2</p></div>
-              <div><h3>Structural design</h3><p>STAAD-analysed structures and CAD drawings for site simulation.</p></div>
+              <div><h3 data-i18n="s2">Structural design</h3><p>STAAD-analysed structures and CAD drawings for site simulation.</p></div>
             </article>
             <article class="step x-reveal">
               <div class="step__intro"><p class="step__num">03</p><p class="step__eyebrow">Stage 3</p></div>
-              <div><h3>Manufacturing and galvanizing</h3><p>Fabricated and hot dip galvanized at our Wada plant.</p></div>
+              <div><h3 data-i18n="s3">Manufacturing and galvanizing</h3><p>Fabricated and hot dip galvanized at our Wada plant.</p></div>
             </article>
             <article class="step x-reveal">
               <div class="step__intro"><p class="step__num">04</p><p class="step__eyebrow">Stage 4</p></div>
-              <div><h3>Delivery and installation support</h3><p>Shipped to site, with support through installation.</p></div>
+              <div><h3 data-i18n="s4">Delivery and installation support</h3><p>Shipped to site, with support through installation.</p></div>
             </article>
           </div>
         </section>
@@ -354,7 +360,7 @@
         <section class="section" id="serve" data-nav="Clients">
           <div class="head">
             <p class="x-kicker x-reveal">Who we serve</p>
-            <h2 class="x-big x-split">Trusted wherever steel carries load.</h2>
+            <h2 class="x-big x-split" data-i18n="serve">Trusted wherever steel carries load.</h2>
           </div>
           <div class="x-marquee">
             <div class="x-marquee__track">
@@ -387,7 +393,7 @@
         <section class="section" id="tools" data-nav="Tools">
           <div class="head">
             <p class="x-kicker x-reveal">Buyer tools</p>
-            <h2 class="x-big x-split">Size it before you call.</h2>
+            <h2 class="x-big x-split" data-i18n="tools">Size it before you call.</h2>
           </div>
           <div class="x-tools">
             <form class="x-quote x-reveal" id="trayCalc">
@@ -420,7 +426,7 @@
         <section class="section" id="clients" data-nav="Track record">
           <div class="head">
             <p class="x-kicker x-reveal">Track record</p>
-            <h2 class="x-big x-split">Projects delivered for India's biggest names.</h2>
+            <h2 class="x-big x-split" data-i18n="clients">Projects delivered for India's biggest names.</h2>
           </div>
           <ul class="x-clients x-reveal"><li>NTPC</li><li>BHEL</li><li>ONGC</li><li>BARC</li><li>Indian Navy</li><li>Indian Railways</li><li>DMRC</li><li>MMRDA</li><li>Reliance Industries</li><li>Tata Power Solar</li><li>Tata Projects</li><li>L&amp;T</li><li>Mahindra Susten</li><li>Siemens</li><li>ABB</li><li>Bechtel</li><li>Shapoorji</li><li>Hiranandani</li><li>Oberoi</li><li>Raheja</li></ul>
         </section>
@@ -428,7 +434,7 @@
         <section class="section" id="contact" data-nav="Contact">
           <div class="x-cta">
             <p class="x-kicker x-reveal">Request a quote</p>
-            <h2 class="x-big x-split">Let's build your <span class="x-metal">next project.</span></h2>
+            <h2 class="x-big x-split" data-i18n="cta">Let's build your <span class="x-metal">next project.</span></h2>
             <dl class="x-cta__grid x-reveal">
               <div><dt>Sales</dt><dd>Devisingh Thakur <small>Call or WhatsApp</small></dd></div>
               <div><dt>Phone</dt><dd><a href="tel:+919019088160">+91 90190 88160</a></dd></div>
@@ -438,14 +444,15 @@
               <a class="btn" href="tel:+919019088160">Call</a>
               <a class="btn" href="https://wa.me/919019088160" target="_blank" rel="noopener">WhatsApp</a>
               <a class="btn" href="https://www.pentaxferro.com" target="_blank" rel="noopener">Visit pentaxferro.com</a>
+              <a class="btn" href="Pentax-Ferro-Profile.pdf" download>Download company profile (PDF)</a>
             </div>
             <form class="x-quote x-reveal" id="quoteForm" style="--i: 2">
-              <p class="x-quote__title">Quick quote on WhatsApp</p>
+              <p class="x-quote__title" data-i18n="qt">Quick quote on WhatsApp</p>
               <label>Name / Company<input name="name" required placeholder="Your name, company" /></label>
               <label>Product<select name="product"><option>Cable trays &amp; supports</option><option>Solar mounting structures</option><option>Gratings &amp; trench covers</option><option>Custom fabrication</option></select></label>
               <label>Quantity / size<input name="qty" placeholder="e.g. 500 m ladder tray, 300 mm, HDG / 1 MW rooftop" /></label>
               <label>Site location<input name="site" placeholder="City / site" /></label>
-              <button class="btn x-quote__send" type="submit">Send on WhatsApp</button>
+              <button class="btn x-quote__send" type="submit" data-i18n="qs">Send on WhatsApp</button>
             </form>
           </div>
         </section>
@@ -598,6 +605,31 @@
         document.getElementById("trayWa").addEventListener("click", function () { tray(); if (trayMsg) window.open(WA + encodeURIComponent(trayMsg), "_blank"); });
         document.getElementById("solarWa").addEventListener("click", function () { solar(); if (solarMsg) window.open(WA + encodeURIComponent(solarMsg), "_blank"); });
         tray(); solar();
+      })();
+    </script>
+
+    <a class="x-fab" href="https://wa.me/919019088160?text=Hello%20Pentax%20Ferro%2C%20I%27d%20like%20a%20quote." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+    </a>
+    <div class="x-lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="hi">हिं</button><button type="button" data-lang="mr">मरा</button>
+    </div>
+
+    <script>
+      (function () {
+        var TR = {"hi": {"h1": "इंजीनियर्ड स्टील। पीढ़ियों तक चलने वाला।", "sub": "केबल ट्रे, सोलर माउंटिंग स्ट्रक्चर और ग्रेटिंग, सब कुछ हमारे अपने प्लांट में डिज़ाइन, निर्मित और हॉट डिप गैल्वनाइज़्ड।", "rq": "कोटेशन मांगें", "about": "एक प्लांट। हर काम अपने यहाँ।", "prod": "तीन प्रोडक्ट लाइन। एक सप्लायर।", "p1": "केबल सपोर्ट सिस्टम", "p2": "सोलर माउंटिंग स्ट्रक्चर", "p3": "ग्रेटिंग और ट्रेंच कवर", "diff": "कोटिंग, डिज़ाइन और डिलीवरी, सब एक ही छत के नीचे।", "d1": "अपना गैल्वनाइज़िंग प्लांट", "d2": "अपनी डिज़ाइन टीम", "d3": "एक सप्लायर", "d4": "मुंबई के पास", "d5": "प्रमाणित और स्वीकृत", "proc": "छत के सर्वे से लगे हुए पैनल तक।", "s1": "साइट सर्वे", "s2": "स्ट्रक्चरल डिज़ाइन", "s3": "निर्माण और गैल्वनाइज़िंग", "s4": "डिलीवरी और इंस्टॉलेशन सहायता", "serve": "जहाँ भी स्टील भार उठाता है, वहाँ भरोसेमंद।", "tools": "कॉल करने से पहले साइज़ जानें।", "clients": "भारत की सबसे बड़ी कंपनियों के लिए प्रोजेक्ट पूरे किए।", "cta": "आइए, आपका अगला प्रोजेक्ट बनाएं।", "qt": "WhatsApp पर तुरंत कोटेशन", "qs": "WhatsApp पर भेजें"}, "mr": {"h1": "इंजिनिअर्ड स्टील. पिढ्यानपिढ्या टिकणारे.", "sub": "केबल ट्रे, सोलर माउंटिंग स्ट्रक्चर आणि ग्रेटिंग, सर्व काही आमच्या स्वतःच्या प्लांटमध्ये डिझाइन, तयार आणि हॉट डिप गॅल्व्हनाइज्ड.", "rq": "कोटेशन मागवा", "about": "एक प्लांट. प्रत्येक काम आमच्याकडेच.", "prod": "तीन प्रोडक्ट लाइन. एकच सप्लायर.", "p1": "केबल सपोर्ट सिस्टीम", "p2": "सोलर माउंटिंग स्ट्रक्चर", "p3": "ग्रेटिंग आणि ट्रेंच कव्हर", "diff": "कोटिंग, डिझाइन आणि डिलिव्हरी, सर्व एकाच छताखाली.", "d1": "स्वतःचा गॅल्व्हनाइजिंग प्लांट", "d2": "स्वतःची डिझाइन टीम", "d3": "एकच सप्लायर", "d4": "मुंबईच्या जवळ", "d5": "प्रमाणित आणि मान्यताप्राप्त", "proc": "छताच्या सर्वेपासून बसवलेल्या पॅनेलपर्यंत.", "s1": "साइट सर्वे", "s2": "स्ट्रक्चरल डिझाइन", "s3": "उत्पादन आणि गॅल्व्हनाइजिंग", "s4": "डिलिव्हरी आणि इन्स्टॉलेशन सहाय्य", "serve": "जिथे स्टील भार उचलते, तिथे विश्वासार्ह.", "tools": "कॉल करण्यापूर्वी साइज जाणून घ्या.", "clients": "भारतातील सर्वात मोठ्या कंपन्यांसाठी प्रोजेक्ट पूर्ण केले.", "cta": "चला, तुमचा पुढचा प्रोजेक्ट उभारूया.", "qt": "WhatsApp वर झटपट कोटेशन", "qs": "WhatsApp वर पाठवा"}};
+        var EN = {};
+        document.querySelectorAll("[data-i18n]").forEach(function (el) { EN[el.dataset.i18n] = el.innerHTML; });
+        function setLang(l) {
+          document.querySelectorAll("[data-i18n]").forEach(function (el) {
+            var k = el.dataset.i18n;
+            el.innerHTML = l === "en" ? EN[k] : TR[l][k];
+            el.classList.add("is-in");
+          });
+          document.documentElement.lang = l;
+          document.querySelectorAll(".x-lang button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.lang === l); });
+        }
+        document.querySelectorAll(".x-lang button").forEach(function (b) { b.addEventListener("click", function () { setLang(b.dataset.lang); }); });
       })();
     </script>
   </body>

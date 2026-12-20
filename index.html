@@ -3,6 +3,13 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Pentax Ferro Incorporate, a Jenco Group company: hot dip galvanized cable trays, solar mounting structures and gratings, made at Wada, Palghar. Call or WhatsApp +91 90190 88160." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Pentax Ferro Incorporate · Cable Trays, Solar Structures, Gratings" />
+    <meta property="og:description" content="Engineered steel, hot dip galvanized in-house. ISO 9001/14001/45001. Request a quote on WhatsApp." />
+    <meta property="og:image" content="https://dev-thakur34777.github.io/pentax34-onepager/hero.jpg" />
+    <meta property="og:url" content="https://dev-thakur34777.github.io/pentax34-onepager/" />
+    <meta name="twitter:card" content="summary_large_image" />
     <title>Pentax Ferro Incorporate · Company Profile</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -28,6 +35,14 @@
       }
       .x-hero, .x-band { --x-amber: #e0a84e; --x-zinc: #c9ccd1; --x-hi: #ffffff; }
       .page { gap: 24px; }
+      .x-clients { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+      .x-clients li { padding: 10px 16px; border-radius: 999px; background: var(--fill-tertiary); color: var(--x-hi); font-weight: 500; font-size: 15px; }
+      .x-quote { margin-top: 28px; display: grid; gap: 14px; max-width: 520px; padding: 22px; border-radius: 20px; background: var(--fill-tertiary); }
+      .x-quote__title { margin: 0; font-weight: 600; font-size: 18px; color: var(--x-hi); }
+      .x-quote label { display: grid; gap: 6px; font-size: 13px; color: var(--text-secondary); }
+      .x-quote input, .x-quote select { font: inherit; font-size: 16px; padding: 12px 14px; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--x-hi) 18%, transparent); background: var(--fill-primary-on); color: var(--x-hi); }
+      .x-quote__send { justify-self: start; background: #25d366; color: #0b1f12; font-weight: 600; }
+
       .main { gap: clamp(48px, 7vw, 96px); }
 
       /* Hero, taller and slower */
@@ -359,6 +374,15 @@
           </div>
         </section>
 
+
+        <section class="section" id="clients" data-nav="Track record">
+          <div class="head">
+            <p class="x-kicker x-reveal">Track record</p>
+            <h2 class="x-big x-split">Projects delivered for India's biggest names.</h2>
+          </div>
+          <ul class="x-clients x-reveal"><li>NTPC</li><li>BHEL</li><li>ONGC</li><li>BARC</li><li>Indian Navy</li><li>Indian Railways</li><li>DMRC</li><li>MMRDA</li><li>Reliance Industries</li><li>Tata Power Solar</li><li>Tata Projects</li><li>L&amp;T</li><li>Mahindra Susten</li><li>Siemens</li><li>ABB</li><li>Bechtel</li><li>Shapoorji</li><li>Hiranandani</li><li>Oberoi</li><li>Raheja</li></ul>
+        </section>
+
         <section class="section" id="contact" data-nav="Contact">
           <div class="x-cta">
             <p class="x-kicker x-reveal">Request a quote</p>
@@ -373,6 +397,14 @@
               <a class="btn" href="https://wa.me/919019088160" target="_blank" rel="noopener">WhatsApp</a>
               <a class="btn" href="https://www.pentaxferro.com" target="_blank" rel="noopener">Visit pentaxferro.com</a>
             </div>
+            <form class="x-quote x-reveal" id="quoteForm" style="--i: 2">
+              <p class="x-quote__title">Quick quote on WhatsApp</p>
+              <label>Name / Company<input name="name" required placeholder="Your name, company" /></label>
+              <label>Product<select name="product"><option>Cable trays &amp; supports</option><option>Solar mounting structures</option><option>Gratings &amp; trench covers</option><option>Custom fabrication</option></select></label>
+              <label>Quantity / size<input name="qty" placeholder="e.g. 500 m ladder tray, 300 mm, HDG / 1 MW rooftop" /></label>
+              <label>Site location<input name="site" placeholder="City / site" /></label>
+              <button class="btn x-quote__send" type="submit">Send on WhatsApp</button>
+            </form>
           </div>
         </section>
       </main>
@@ -477,6 +509,15 @@
         window.addEventListener("resize", update);
         update();
       })();
+    </script>
+
+    <script>
+      document.getElementById("quoteForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var f = e.target;
+        var msg = "Hello Pentax Ferro, I'd like a quote.\nName/Company: " + f.name.value + "\nProduct: " + f.product.value + "\nQuantity/size: " + (f.qty.value || "-") + "\nSite: " + (f.site.value || "-");
+        window.open("https://wa.me/919019088160?text=" + encodeURIComponent(msg), "_blank");
+      });
     </script>
   </body>
 </html>

@@ -35,6 +35,14 @@
       }
       .x-hero, .x-band { --x-amber: #e0a84e; --x-zinc: #c9ccd1; --x-hi: #ffffff; }
       .page { gap: 24px; }
+      .x-tools { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+      .x-tools .x-quote { margin-top: 0; max-width: none; }
+      .x-note { margin: 0; font-size: 13px; color: var(--text-secondary); }
+      .x-rows { display: grid; gap: 10px; }
+      .x-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      .x-result { padding: 14px 16px; border-radius: 14px; background: var(--fill-primary-on); color: var(--x-hi); font-size: 15px; line-height: 1.5; }
+      .x-result b { font-size: 22px; color: var(--x-amber); }
+
       .x-clients { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
       .x-clients li { padding: 10px 16px; border-radius: 999px; background: var(--fill-tertiary); color: var(--x-hi); font-weight: 500; font-size: 15px; }
       .x-quote { margin-top: 28px; display: grid; gap: 14px; max-width: 520px; padding: 22px; border-radius: 20px; background: var(--fill-tertiary); }
@@ -375,6 +383,40 @@
         </section>
 
 
+
+        <section class="section" id="tools" data-nav="Tools">
+          <div class="head">
+            <p class="x-kicker x-reveal">Buyer tools</p>
+            <h2 class="x-big x-split">Size it before you call.</h2>
+          </div>
+          <div class="x-tools">
+            <form class="x-quote x-reveal" id="trayCalc">
+              <p class="x-quote__title">Cable tray size calculator</p>
+              <p class="x-note">Add your cable groups. We size for a 40% fill, the usual design limit.</p>
+              <div class="x-rows">
+                <div class="x-row"><label>Cables<input type="number" min="0" inputmode="numeric" class="q" value="10" /></label><label>Outer dia (mm)<input type="number" min="0" step="0.1" inputmode="decimal" class="d" value="25" /></label></div>
+                <div class="x-row"><label>Cables<input type="number" min="0" inputmode="numeric" class="q" placeholder="0" /></label><label>Outer dia (mm)<input type="number" min="0" step="0.1" inputmode="decimal" class="d" placeholder="0" /></label></div>
+                <div class="x-row"><label>Cables<input type="number" min="0" inputmode="numeric" class="q" placeholder="0" /></label><label>Outer dia (mm)<input type="number" min="0" step="0.1" inputmode="decimal" class="d" placeholder="0" /></label></div>
+              </div>
+              <label>Tray depth<select class="h"><option value="50">50 mm</option><option value="75">75 mm</option><option value="100" selected>100 mm</option><option value="150">150 mm</option></select></label>
+              <div class="x-result" id="trayOut" aria-live="polite"></div>
+              <button class="btn x-quote__send" type="button" id="trayWa">Get a quote for this tray</button>
+            </form>
+            <form class="x-quote x-reveal" id="solarCalc" style="--i: 1">
+              <p class="x-quote__title">Solar structure estimator</p>
+              <p class="x-note">Indicative range from Pentax's listed prices. Final price after a site survey.</p>
+              <label>Plant size (kWp)<input type="number" min="1" step="1" inputmode="decimal" id="kw" value="100" /></label>
+              <label>Structure type<select id="stype">
+                <option value="1.95|2.95|Metal / tin shed roof">Metal / tin shed roof</option>
+                <option value="3|5|Ground mounted">Ground mounted</option>
+                <option value="8|11|Elevated RCC rooftop">Elevated RCC rooftop</option>
+              </select></label>
+              <div class="x-result" id="solarOut" aria-live="polite"></div>
+              <button class="btn x-quote__send" type="button" id="solarWa">Get an exact quote</button>
+            </form>
+          </div>
+        </section>
+
         <section class="section" id="clients" data-nav="Track record">
           <div class="head">
             <p class="x-kicker x-reveal">Track record</p>
@@ -518,6 +560,45 @@
         var msg = "Hello Pentax Ferro, I'd like a quote.\nName/Company: " + f.name.value + "\nProduct: " + f.product.value + "\nQuantity/size: " + (f.qty.value || "-") + "\nSite: " + (f.site.value || "-");
         window.open("https://wa.me/919019088160?text=" + encodeURIComponent(msg), "_blank");
       });
+    </script>
+
+    <script>
+      (function () {
+        var WA = "https://wa.me/919019088160?text=";
+        var widths = [100, 150, 200, 300, 450, 600, 750, 900];
+        var trayMsg = "";
+        function tray() {
+          var f = document.getElementById("trayCalc"), area = 0, n = 0, maxd = 0;
+          f.querySelectorAll(".x-row").forEach(function (r) {
+            var q = +r.querySelector(".q").value || 0, d = +r.querySelector(".d").value || 0;
+            if (q > 0 && d > 0) { area += q * Math.PI * d * d / 4; n += q; maxd = Math.max(maxd, d); }
+          });
+          var h = +f.querySelector(".h").value, out = document.getElementById("trayOut");
+          if (!n) { out.innerHTML = "Enter at least one cable group."; trayMsg = ""; return; }
+          var need = area / (0.4 * h), pick = null;
+          for (var i = 0; i < widths.length; i++) if (widths[i] >= need) { pick = widths[i]; break; }
+          var fill = pick ? Math.round(area / (pick * h) * 100) : 0;
+          out.innerHTML = pick
+            ? "Recommended: <b>" + pick + " x " + h + " mm</b><br>" + n + " cables, " + Math.round(area).toLocaleString("en-IN") + " mm\u00b2 of cable, " + fill + "% fill."
+            : "Needs more than 900 mm. Use a deeper tray or two trays.";
+          trayMsg = "Hello Pentax Ferro, I need cable trays.\nCables: " + n + " (max OD " + maxd + " mm)\nSuggested tray: " + (pick ? pick + " x " + h + " mm" : "over 900 mm") + "\nPlease share a quote.";
+        }
+        var solarMsg = "";
+        function solar() {
+          var kw = +document.getElementById("kw").value || 0, t = document.getElementById("stype").value.split("|");
+          var lo = kw * 1000 * +t[0], hi = kw * 1000 * +t[1], out = document.getElementById("solarOut");
+          function inr(v) { return v >= 1e7 ? "\u20b9" + (v / 1e7).toFixed(2) + " cr" : "\u20b9" + (v / 1e5).toFixed(2) + " lakh"; }
+          if (!kw) { out.innerHTML = "Enter the plant size."; solarMsg = ""; return; }
+          var panels = Math.ceil(kw * 1000 / 550);
+          out.innerHTML = "Structure cost: <b>" + inr(lo) + " to " + inr(hi) + "</b><br>About " + panels + " panels of 550 Wp, \u20b9" + t[0] + " to \u20b9" + t[1] + " per watt.";
+          solarMsg = "Hello Pentax Ferro, I need a solar mounting structure.\nSize: " + kw + " kWp\nType: " + t[2] + "\nPlease share a quote.";
+        }
+        document.getElementById("trayCalc").addEventListener("input", tray);
+        document.getElementById("solarCalc").addEventListener("input", solar);
+        document.getElementById("trayWa").addEventListener("click", function () { tray(); if (trayMsg) window.open(WA + encodeURIComponent(trayMsg), "_blank"); });
+        document.getElementById("solarWa").addEventListener("click", function () { solar(); if (solarMsg) window.open(WA + encodeURIComponent(solarMsg), "_blank"); });
+        tray(); solar();
+      })();
     </script>
   </body>
 </html>
